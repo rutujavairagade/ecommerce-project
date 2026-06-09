@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopEase</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<script>
+const user = localStorage.getItem("user");
+
+if(!user){
+    window.location.href="login.html";
+}
+</script>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+    <h2>🛒 ShopEase</h2>
+</div>
+
+<div class="nav-links">
+
+    <a href="index.html">Home</a>
+
+    <a href="cart.html">Cart</a>
+
+    <a href="orders.html">
+        My Orders
+    </a>
+
+    <a href="feedback.html">
+        Feedback
+    </a>
+
+    <a href="support.html">
+        Support
+    </a>
+
+</div>
+
+<div class="user-section">
+
+<span id="username"></span>
+
+<button onclick="logout()" class="logout-btn">
+Logout
+</button>
+
+</div>
+
+</nav>
+
+<section class="hero">
+
+<h1>Welcome To ShopEase</h1>
+
+<p>
+Find Best Products At Best Prices
+</p>
+
+</section>
+
+<div class="search-container">
+
+<input
+type="text"
+id="search"
+placeholder="Search Products..."
+onkeyup="searchProducts()">
+
+</div>
+
+<h2 class="section-title">
+Featured Products
+</h2>
+
+<div class="products" id="products">
+
+</div>
+
+<footer>
+
+<p>
+© 2026 ShopEase. All Rights Reserved.
+</p>
+
+</footer>
+
+<script>
+
+const userData =
+JSON.parse(localStorage.getItem("user"));
+
+document.getElementById("username").innerHTML =
+"Hello, " + userData.name;
+
+function logout(){
+
+localStorage.removeItem("user");
+
+window.location.href =
+"login.html";
+
+}
+
+function searchProducts(){
+
+let input =
+document.getElementById("search")
+.value.toLowerCase();
+
+let cards =
+document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+let title =
+card.querySelector("h3")
+.innerText
+.toLowerCase();
+
+if(title.includes(input)){
+
+card.style.display="block";
+
+}else{
+
+card.style.display="none";
+
+}
+
+});
+
+}
+
+</script>
+
+<script src="js/products.js"></script>
+
+</body>
+</html>

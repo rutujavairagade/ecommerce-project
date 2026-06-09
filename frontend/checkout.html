@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - ShopEase</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+<nav class="navbar">
+
+<h2>🛒 ShopEase</h2>
+
+<div>
+<a href="index.html">Home</a>
+<a href="cart.html">Cart</a>
+</div>
+
+</nav>
+
+<div class="checkout-container">
+
+<h1>Checkout</h1>
+
+<input
+type="text"
+id="address"
+placeholder="Full Address">
+
+<input
+type="text"
+id="city"
+placeholder="City">
+
+<input
+type="text"
+id="pincode"
+placeholder="Pincode">
+
+<input
+type="text"
+id="phone"
+placeholder="Phone Number">
+
+<select id="payment">
+
+<option value="Cash On Delivery">
+Cash On Delivery
+</option>
+
+<option value="UPI">
+UPI
+</option>
+
+<option value="Credit Card">
+Credit Card
+</option>
+
+<option value="Debit Card">
+Debit Card
+</option>
+
+</select>
+
+<!-- Dynamic Payment Fields -->
+<div id="paymentFields">
+
+<div
+style="
+padding:15px;
+background:#f1f5f9;
+border-radius:8px;
+margin-top:10px;
+">
+
+Cash On Delivery Selected
+
+</div>
+
+</div>
+
+<button onclick="placeOrder()">
+Pay & Place Order
+</button>
+
+<p id="msg"></p>
+
+</div>
+
+<script src="js/checkout.js"></script>
+
+</body>
+</html>

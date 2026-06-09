@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Customer Support - ShopEase</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.support-page{
+width:90%;
+max-width:1000px;
+margin:40px auto;
+}
+
+.support-header{
+background:white;
+padding:30px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+margin-bottom:25px;
+}
+
+.support-header h1{
+color:#2563eb;
+margin-bottom:10px;
+}
+
+.support-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+.support-card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.support-card h3{
+color:#2563eb;
+margin-bottom:15px;
+}
+
+.support-card p{
+color:#555;
+margin-bottom:10px;
+}
+
+.support-card ul{
+padding-left:20px;
+}
+
+.support-card li{
+margin-bottom:8px;
+}
+
+.ticket-box{
+margin-top:25px;
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.ticket-box input,
+.ticket-box textarea{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+.ticket-box button{
+width:100%;
+padding:12px;
+margin-top:15px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+}
+
+.ticket-box button:hover{
+background:#1d4ed8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<h2>🛒 ShopEase</h2>
+
+<div class="nav-links">
+
+<a href="index.html">Home</a>
+
+<a href="support.html">Support</a>
+
+</div>
+
+</nav>
+
+<div class="support-page">
+
+<div class="support-header">
+
+<h1>📞 Customer Support</h1>
+
+<p>
+Need help? Our support team is available to assist you.
+</p>
+
+</div>
+
+<div class="support-grid">
+
+<div class="support-card">
+
+<h3>📧 Email Support</h3>
+
+<p>support@shopease.com</p>
+
+<p>Response within 24 hours.</p>
+
+</div>
+
+<div class="support-card">
+
+<h3>📱 Phone Support</h3>
+
+<p>+91 9876543210</p>
+
+<p>Available Mon-Sat</p>
+
+<p>9:00 AM - 6:00 PM</p>
+
+</div>
+
+<div class="support-card">
+
+<h3>❓ Frequently Asked Questions</h3>
+
+<ul>
+
+<li>How can I track my order?</li>
+
+<li>How do I cancel an order?</li>
+
+<li>How can I request a refund?</li>
+
+<li>How do I update my address?</li>
+
+<li>How can I change payment method?</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="ticket-box">
+
+<h3>🎫 Raise Support Ticket</h3>
+
+<input
+type="text"
+placeholder="Subject">
+
+<textarea
+rows="5"
+placeholder="Describe your issue">
+</textarea>
+
+<button onclick="alert('Support Ticket Submitted Successfully')">
+
+Submit Ticket
+
+</button>
+
+</div>
+
+</div>
+
+</body>
+</html>

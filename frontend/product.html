@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Product Details</title>
+
+<link rel="stylesheet"
+href="css/style.css">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<h2>🛒 ShopEase</h2>
+
+<div>
+<a href="index.html">Home</a>
+<a href="cart.html">Cart</a>
+</div>
+
+</nav>
+
+<div id="productDetails">
+
+</div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+async function loadProduct(){
+
+try{
+
+const response =
+await fetch("http://localhost:5000/api/products");
+
+const products =
+await response.json();
+
+const product =
+products.find(
+p => String(p._id) === String(id)
+);
+
+if(!product){
+
+document.getElementById("productDetails").innerHTML = `
+<div style="text-align:center;padding:50px;">
+<h2>Product Not Found</h2>
+<a href="index.html">Back To Home</a>
+</div>
+`;
+
+return;
+
+}
+
+document.getElementById("productDetails").innerHTML = `
+
+<div class="product-page">
+
+<img
+src="${product.image}"
+alt="${product.name}">
+
+<div>
+
+<h1>${product.name}</h1>
+
+<h2>₹${product.price}</h2>
+
+<p>${product.description}</p>
+
+<br>
+
+<p>
+<b>Category:</b>
+${product.category || "General"}
+</p>
+
+<p>
+<b>Available Stock:</b>
+${product.stock || 0}
+</p>
+
+<br>
+
+<button
+class="cart-btn"
+onclick="addToCart('${product._id}')">
+
+Add To Cart
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+}catch(error){
+
+console.log(error);
+
+}
+
+}
+
+function addToCart(id){
+
+let cart =
+JSON.parse(localStorage.getItem("cart"))
+|| [];
+
+const existing =
+cart.find(item => item.id === id);
+
+if(existing){
+
+existing.quantity++;
+
+}else{
+
+cart.push({
+id:id,
+quantity:1
+});
+
+}
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+alert("Product Added To Cart");
+
+}
+
+loadProduct();
+
+</script>
+
+</body>
+</html>
